@@ -23,10 +23,12 @@ class Coordinate
 }
 ```
 
-Lets define our target position, and a method for calculating an estimated distance to the target:
+Lets define our target position, some obstacle tiles, and a method for calculating an estimated distance to the target:
 
 ```
 Coordinate Target = new Coordinate(-1, 50);
+List<Coordinate> Obstacles = new List<UserQuery.Coordinate>();
+
 
 int GetDistanceToTarget(Coordinate c)
 {
@@ -38,6 +40,35 @@ int GetDistanceToTarget(Coordinate c)
 
 ```
 
-Now, given a 
+Now, given a node pointing at a given coordinate, we need to provide the reachable nodes:
 
+```
+
+IEnumerable<XIntric.AStar.Node<Coordinate,int>> ExpandCoordinate(XIntric.AStar.Node<Coordinate,int> p)
+{
+	var pcoord = p.State;
+	
+	var coords = new Coordinate[]
+	{
+		new Coordinate(pcoord.X + 1, pcoord.Y + 0),
+		new Coordinate(pcoord.X - 1, pcoord.Y + 0),
+		new Coordinate(pcoord.X + 0, pcoord.Y + 1),
+		new Coordinate(pcoord.X + 0, pcoord.Y - 1),
+	};
+
+	foreach(var coord in coords)
+	{
+		if (!Obstacles.Any(x=>coord.Equals(x)))
+			yield return p.CreateChild(coord,1,GetDistanceToTarget(coord));
+	}
+
+}
+
+
+``` 
+
+
+Finally, lets make the actual traversing routine:
+
+``
 
