@@ -5,7 +5,8 @@ Ok, so in this example we will try find the optimal path in a grid environment. 
 So lets start by defining a coordinate class:
 
 
-`
+
+```
 
 class Coordinate
 {
@@ -20,7 +21,7 @@ class Coordinate
 		return X == o.X && Y == o.Y;
 	}
 }
-`
+```
 
 
 
