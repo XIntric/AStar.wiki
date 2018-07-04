@@ -4,8 +4,8 @@ Ok, so in this example we will try find the optimal path in a grid environment. 
 
 So lets start by defining a coordinate class:
 
-`
-class Coordinate
+
+`class Coordinate
 {
 	public Coordinate(int x,int y) { X = x; Y = y;}
 	
@@ -19,5 +19,6 @@ class Coordinate
 	}
 }
 `
+
 
 
