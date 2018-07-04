@@ -23,5 +23,21 @@ class Coordinate
 }
 ```
 
+Lets define our target position, and a method for calculating an estimated distance to the target:
+
+```
+Coordinate Target = new Coordinate(-1, 50);
+
+int GetDistanceToTarget(Coordinate c)
+{
+	var xd = c.X - Target.X;
+	var yd = c.Y - Target.Y;	
+	var dist = xd*xd + yd*yd;
+	return dist;
+}
+
+```
+
+Now, given a 
 
 
